@@ -170,7 +170,7 @@ export function Footer() {
     setErr('')
     if (!accept) return setErr('Please accept the privacy policy.')
     try { await api('/subscribe/', { method: 'POST', body: { email } }); setOk(true); setEmail('') }
-    catch { setErr('Enter a valid email address.') }
+    catch (x) { setErr(x.data?.detail || 'Enter a valid email address.') }
   }
   return (
     <footer className="footer container">

@@ -101,7 +101,7 @@ function Discover() {
         </div>
         <Link to="/products" className="btn dark">View all <ArrowUpRight size={16} /></Link>
       </div>
-      {loading ? <Skeletons /> : <div className="grid4">{data.results.map((p) => <ProductCard key={p.id} p={p} />)}</div>}
+      {loading ? <Skeletons /> : <div className="grid4">{(data?.results || []).map((p) => <ProductCard key={p.id} p={p} />)}</div>}
     </section>
   )
 }
@@ -233,7 +233,7 @@ function LaptopRow() {
       {loading ? <Skeletons /> : (
         <>
           <div className="scroller" onScroll={(e) => setPos(e.target.scrollLeft / (e.target.scrollWidth - e.target.clientWidth || 1))}>
-            {data.results.map((p) => <div key={p.id} className="snap"><ProductCard p={p} variant="plain" /></div>)}
+            {(data?.results || []).map((p) => <div key={p.id} className="snap"><ProductCard p={p} variant="plain" /></div>)}
           </div>
           <div className="progress" aria-hidden="true"><i style={{ width: `${25 + pos * 75}%` }} /></div>
         </>

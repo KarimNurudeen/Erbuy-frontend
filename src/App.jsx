@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Announcement, Header, Footer, CartDrawer, SearchOverlay } from './components/Layout'
 import Home from './pages/Home'
+import ErrorBoundary from './components/ErrorBoundary'
 
 const Categories = lazy(() => import('./pages/Categories'))
 const Brands = lazy(() => import('./pages/Brands'))
@@ -20,12 +21,14 @@ function ScrollTop() {
 }
 
 export default function App() {
+  const { pathname } = useLocation()
   return (
     <>
       <ScrollTop />
       <Announcement />
       <Header />
       <main>
+        <ErrorBoundary resetKey={pathname}>
         <Suspense fallback={<div className="page-loading" aria-busy="true" />}>
           <Routes>
             <Route path="/" element={<Home />} />
@@ -44,6 +47,7 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
+        </ErrorBoundary>
       </main>
       <Footer />
       <CartDrawer />

@@ -26,7 +26,7 @@ export default function Contact() {
           <label className="field"><span>Email<em>*</em></span><input type="email" required value={f.email} onChange={on('email')} placeholder="Email" autoComplete="email" />{errs.email && <small className="err">{errs.email}</small>}</label>
           <label className="field"><span>Phone number</span><input type="tel" value={f.phone} onChange={on('phone')} placeholder="Phone number" autoComplete="tel" /></label>
           <label className="field"><span>Message<em>*</em></span><textarea required rows="4" value={f.message} onChange={on('message')} placeholder="Message" />{errs.message && <small className="err">{errs.message}</small>}</label>
-          {st === 'err' && !errs.email && !errs.message && <p className="notice err">Couldn't send your message. Please try again.</p>}
+          {st === 'err' && !errs.email && !errs.message && <p className="notice err">{errs.detail || "Couldn't send your message. Please try again."}</p>}
           <div className="center"><button className="btn navy" disabled={st === 'busy'}>{st === 'busy' ? 'Sending…' : 'Submit'}</button></div>
         </form>
       )}
