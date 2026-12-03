@@ -21,6 +21,12 @@ In development, `/api` and `/media` are proxied to the backend at `http://localh
 |----------------|------------------------------------------------------|
 | `VITE_API_URL` | Backend address used in production builds, e.g. `https://api.example.com`. Leave empty in development. |
 
+### Running without a backend
+If `VITE_API_URL` is not set, a production build serves a built-in snapshot of the catalogue
+(`src/demo-data.json`, photos in `public/demo/`). Browsing, search and filters work; the order request,
+contact and newsletter forms explain that online requests open soon. Set `VITE_API_URL` and redeploy to
+switch to the live backend.
+
 ## Deployment
 Any static host works (Vercel, Netlify, Cloudflare Pages).
 
