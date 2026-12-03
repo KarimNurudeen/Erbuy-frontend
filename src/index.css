@@ -96,7 +96,7 @@ a.eyebrow-d:hover { text-decoration: underline; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 .marquee-item { display: grid; place-items: center; height: 56px; transition: transform .25s; }
 .marquee-item:hover { transform: scale(1.06); }
-.brand-logo { width: auto; object-fit: contain; height: 30px; filter: brightness(0); }
+.brand-logo { width: auto; object-fit: contain; height: 30px; }
 .brand-logo[data-shape='square'] { height: 52px; } .brand-logo[data-shape='mid'] { height: 40px; }
 .brand-text { font-weight: 800; color: #000; font-size: 1.6rem; letter-spacing: -0.04em; color: var(--black); }
 @keyframes scroll { to { transform: translateX(-50%); } }
