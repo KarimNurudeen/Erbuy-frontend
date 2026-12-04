@@ -53,9 +53,10 @@ export default function Login() {
   }
 
   return (
-    <div className="container page">
-      <Crumbs trail={[['Sign in']]} />
+    <div className="container page auth-page">
+      <div className="auth-split">
       <div className="auth-box">
+      <Crumbs trail={[['Sign in']]} />
         {step === 'email' ? (
           <form onSubmit={requestCode}>
             <h1>Sign in or create an account</h1>
@@ -85,8 +86,10 @@ export default function Login() {
             </p>
           </form>
         )}
+        <p className="muted small"><Link to="/account#track" className="underline">Track an order without signing in</Link></p>
       </div>
-      <p className="center-text muted small"><Link to="/account#track">Track an order without signing in</Link></p>
+      <div className="auth-art" aria-hidden="true"><img src="/img/login-art.jpg" alt="" /></div>
+      </div>
     </div>
   )
 }
