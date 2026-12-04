@@ -16,5 +16,5 @@ export function useApi(path, { useCache = false } = {}) {
 }
 
 export function useTitle(t) {
-  useEffect(() => { document.title = t ? `${t} — Eritbuy` : 'Eritbuy — Laptops, Desktops, Phones, Cars & Accessories' }, [t])
+  useEffect(() => { document.title = t ? `${t} — Eribuy` : 'Eribuy — Laptops, Desktops, Phones, Cars & Accessories' }, [t])
 }

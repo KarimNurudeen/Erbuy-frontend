@@ -29,7 +29,7 @@ function TrackForm() {
       <h2>Track an order</h2>
       <p className="muted">Enter the reference from your confirmation email and the email you used.</p>
       <form onSubmit={submit}>
-        <label className="field"><span>Order reference<em>*</em></span><input required placeholder="ET000123" value={f.reference} onChange={(e) => setF({ ...f, reference: e.target.value })} /></label>
+        <label className="field"><span>Order reference<em>*</em></span><input required placeholder="EB000123" value={f.reference} onChange={(e) => setF({ ...f, reference: e.target.value })} /></label>
         <label className="field"><span>Email<em>*</em></span><input type="email" required value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></label>
         {err && <p className="notice err">{err}</p>}
         <button className="btn dark">Find order</button>

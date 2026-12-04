@@ -6,12 +6,12 @@ import { Media } from './Media'
 import { ArrowRight, ArrowUpRight, Close, Menu, Minus, Plus, Search, ShoppingBag, Social, Trash2, User } from './Icons'
 
 export const Logo = ({ light = false }) => (
-  <Link to="/" className={'logo' + (light ? ' light' : '')} aria-label="Eritbuy home">
+  <Link to="/" className={'logo' + (light ? ' light' : '')} aria-label="Eribuy home">
     <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
       <rect width="40" height="40" rx="11" fill={light ? '#ffffff' : '#000000'} />
       <path d="M12 12h16v4H17v4h9v4h-9v4h11v4H12z" fill={light ? '#000000' : '#ffffff'} />
     </svg>
-    <span>erit<b>buy</b></span>
+    <span>eri<b>buy</b></span>
     <small>tech &amp; cars</small>
   </Link>
 )
@@ -202,7 +202,7 @@ export function Footer() {
         </form>
       </div>
       <div className="legal">
-        <span>© {new Date().getFullYear()} Eritbuy.</span>
+        <span>© {new Date().getFullYear()} Eribuy.</span>
         <a href="#" onClick={(e) => e.preventDefault()}>Privacy policy</a>
         <a href="#" onClick={(e) => e.preventDefault()}>Returns policy</a>
         <a href="#" onClick={(e) => e.preventDefault()}>Terms of service</a>

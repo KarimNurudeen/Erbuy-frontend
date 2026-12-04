@@ -8,7 +8,7 @@ export default function Brands() {
   const { data, loading } = useApi('/brands/', { useCache: true })
   return (
     <div className="container page">
-      <Crumbs trail={[['Brands at Eritbuy']]} />
+      <Crumbs trail={[['Brands at Eribuy']]} />
       <header className="page-head"><h1>All Brands</h1></header>
       <div className="grid4 brands">
         {loading && Array.from({ length: 8 }, (_, i) => <div key={i} className="brand-card skel" />)}
