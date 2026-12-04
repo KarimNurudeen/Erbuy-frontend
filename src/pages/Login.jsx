@@ -3,8 +3,7 @@ import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { api, errorText } from '../api'
 import { useTitle } from '../hooks'
 import { useStore } from '../store'
-import { ArrowLeft, Mail } from '../components/Icons'
-import { Crumbs } from './Categories'
+import { ArrowLeft, KeyRound, Mail } from '../components/Icons'
 
 const RESEND_AFTER = 45
 
@@ -53,42 +52,44 @@ export default function Login() {
   }
 
   return (
-    <div className="container page auth-page">
-      <div className="auth-split">
-      <div className="auth-box">
-      <Crumbs trail={[['Sign in']]} />
-        {step === 'email' ? (
-          <form onSubmit={requestCode}>
-            <h1>Sign in or create an account</h1>
-            <p className="muted">Enter your email and we'll send you a 6-digit code. No password needed.</p>
-            <label className="field"><span>Email<em>*</em></span>
-              <input type="email" required autoComplete="email" autoFocus value={email} onChange={(e) => setEmail(e.target.value)} />
-            </label>
-            {err && <p className="notice err">{err}</p>}
-            <button className="btn dark wide" disabled={busy}>{busy ? 'Sending…' : 'Email me a code'}</button>
-            <p className="muted small">You can also check out as a guest — any orders placed with this email are added to your account when you sign in.</p>
-          </form>
-        ) : (
-          <form onSubmit={(e) => { e.preventDefault(); verify() }}>
-            <button type="button" className="back-link" onClick={() => { setStep('email'); setErr('') }}><ArrowLeft size={16} /> Use a different email</button>
-            <Mail size={30} strokeWidth={1.4} />
-            <h1>Check your email</h1>
-            <p className="muted">We sent a 6-digit code to <b>{email}</b>. It expires in 10 minutes.</p>
-            <label className="field"><span>Sign-in code</span>
-              <input ref={codeRef} className="code-input" inputMode="numeric" autoComplete="one-time-code" maxLength={6}
-                     placeholder="••••••" value={code} onChange={onCode} aria-label="6-digit code" />
-            </label>
-            {err && <p className="notice err">{err}</p>}
-            <button className="btn dark wide" disabled={busy || code.length !== 6}>{busy ? 'Checking…' : 'Sign in'}</button>
-            <p className="muted small center-text">
-              Didn't get it? Check spam, or{' '}
-              {wait ? <span>resend in {wait}s</span> : <button type="button" className="link" onClick={requestCode}>send a new code</button>}
-            </p>
-          </form>
-        )}
-        <p className="muted small"><Link to="/account#track" className="underline">Track an order without signing in</Link></p>
-      </div>
-      <div className="auth-art" aria-hidden="true"><img src="/img/login-art.jpg" alt="" /></div>
+    <div className="auth-stage">
+      <div className="auth-card">
+        <div className="auth-form">
+          {step === 'email' ? (
+            <form onSubmit={requestCode}>
+              <h1>Sign in</h1>
+              <p className="muted">New or returning — enter your email and we'll send you a 6-digit code. No password needed.</p>
+              <label className="auth-input">
+                <Mail size={18} strokeWidth={1.6} />
+                <input type="email" required autoComplete="email" autoFocus placeholder="Email address" aria-label="Email address"
+                       value={email} onChange={(e) => setEmail(e.target.value)} />
+              </label>
+              {err && <p className="notice err">{err}</p>}
+              <button className="btn dark" disabled={busy}>{busy ? 'Sending…' : 'Email me a code'}</button>
+              <div className="auth-or"><span>or</span></div>
+              <Link className="btn soft" to="/account#track">Track an order without signing in</Link>
+              <p className="muted small">Checked out as a guest before? Orders placed with this email are added to your account when you sign in.</p>
+            </form>
+          ) : (
+            <form onSubmit={(e) => { e.preventDefault(); verify() }}>
+              <h1>Check your email</h1>
+              <p className="muted">We sent a 6-digit code to <b>{email}</b>. It expires in 10 minutes.</p>
+              <label className="auth-input">
+                <KeyRound size={18} strokeWidth={1.6} />
+                <input ref={codeRef} className="code-input" inputMode="numeric" autoComplete="one-time-code" maxLength={6}
+                       placeholder="••••••" value={code} onChange={onCode} aria-label="6-digit code" />
+              </label>
+              {err && <p className="notice err">{err}</p>}
+              <button className="btn dark" disabled={busy || code.length !== 6}>{busy ? 'Checking…' : 'Sign in'}</button>
+              <p className="muted small">
+                Didn't get it? Check spam, or{' '}
+                {wait ? <span>resend in {wait}s</span> : <button type="button" className="link" onClick={requestCode}>send a new code</button>}
+              </p>
+              <button type="button" className="back-link" onClick={() => { setStep('email'); setErr('') }}><ArrowLeft size={16} /> Use a different email</button>
+            </form>
+          )}
+        </div>
+        <div className="auth-art" aria-hidden="true"><img src="/img/login-art.jpg" alt="" /></div>
       </div>
     </div>
   )
