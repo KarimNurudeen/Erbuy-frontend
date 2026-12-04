@@ -5,9 +5,10 @@ import { useApi, useTitle } from '../hooks'
 import { useStore } from '../store'
 import { BrandLogo, Media } from '../components/Media'
 import {
-  ArrowUpRight, Briefcase, ClipboardList, Gamepad2, GraduationCap, Laptop, PackageCheck, Palette, PhoneCall,
+  ArrowUpRight, Briefcase, Gamepad2, GraduationCap, Laptop, PackageCheck, Palette, PhoneCall, ClipboardList,
 } from '../components/Icons'
 import ProductCard, { Skeletons } from '../components/ProductCard'
+import Recommendations from '../components/Recommendations'
 
 function Hero() {
   const { data } = useApi('/banners/', { useCache: true })
@@ -86,8 +87,8 @@ function Bento() {
 }
 
 const TABS = [
-  ['featured=1', 'Featured'], ['group=Computing', 'Computing'],
-  ['group=Phones %26 Wearables', 'Phones & wearables'], ['group=Audio %26 Power', 'Audio & power'],
+  ['featured=1', 'Featured'], ['group=laptops', 'Laptops'], ['group=desktops', 'Desktops'],
+  ['group=phones', 'Phones'], ['group=accessories', 'Accessories'],
 ]
 function Discover() {
   const [tab, setTab] = useState(0)
@@ -149,7 +150,7 @@ const PICKS = [
 function Finder() {
   return (
     <section className="container section">
-      <div className="section-title"><span className="eyebrow-d">Laptop finder</span><h2>Which laptop is right for you?</h2><p>Start from how you'll use it — we'll help with the exact specs when we call.</p></div>
+      <div className="section-title"><span className="eyebrow-d">Laptop finder</span><h2>Which laptop is right for you?</h2><p>Start from how you'll use it — add any specs you want to your order notes.</p></div>
       <div className="finder">
         {PICKS.map(([t, d, to, img, Icon]) => (
           <Link key={t} to={to} className="finder-card">
@@ -184,22 +185,22 @@ function Showcase() {
 }
 
 const STEPS = [
-  [Laptop, 'Choose your device', 'Browse and add what you need. Note any specs you want — RAM, storage, colour.'],
-  [ClipboardList, 'Send your request', 'No payment and no card details online. It takes under a minute.'],
-  [PhoneCall, 'We call to confirm', 'Our team confirms availability, exact specs and the final price with you.'],
-  [PackageCheck, 'Pay & receive', 'Agree payment and delivery directly with us. Track progress any time.'],
+  [Laptop, 'Choose what you need', 'Laptops, desktops, phones and accessories — add them to your cart.'],
+  [ClipboardList, 'Place your order', 'No payment and no card details online. It takes under a minute.'],
+  [PhoneCall, 'We call to confirm', 'Our team confirms your order, payment and delivery with you.'],
+  [PackageCheck, 'Track it', 'Follow every order from your account. Buying a car? Book a viewing and pay in person.'],
 ]
 function HowItWorks() {
   return (
     <section className="how" id="how-it-works">
       <div className="container">
-        <div className="section-title light"><span className="eyebrow-d">How ordering works</span><h2>Personal service, no surprises</h2></div>
+        <div className="section-title light"><span className="eyebrow-d">How ordering works</span><h2>Simple, personal, no surprises</h2></div>
         <ol className="steps-grid">
           {STEPS.map(([Icon, t, d], k) => (
             <li key={t}><Icon size={28} strokeWidth={1.4} className="step-ic" /><small>Step {k + 1}</small><h3>{t}</h3><p>{d}</p></li>
           ))}
         </ol>
-        <div className="center"><Link to="/categories/laptops" className="btn light">Start with laptops <ArrowUpRight size={16} /></Link></div>
+        <div className="center"><Link to="/shop/laptops" className="btn light">Start with laptops <ArrowUpRight size={16} /></Link></div>
       </div>
     </section>
   )
@@ -224,12 +225,30 @@ function Recent() {
   )
 }
 
+function recentTitle() {
+  try { return JSON.parse(localStorage.getItem('et_recent'))?.length ? 'Recommended for you' : 'Popular right now' } catch { return 'Popular right now' }
+}
+
+function CarsRow() {
+  const { data, loading } = useApi('/products/?group=cars&page_size=4')
+  if (!loading && !data?.results?.length) return null
+  return (
+    <section className="container section">
+      <div className="section-head">
+        <div><h2>Cars</h2><p className="muted">Enquire online, view in person, pay when you're happy.</p></div>
+        <Link to="/shop/cars" className="btn dark">All cars <ArrowUpRight size={16} /></Link>
+      </div>
+      {loading ? <Skeletons /> : <div className="grid4">{data.results.map((p) => <ProductCard key={p.id} p={p} />)}</div>}
+    </section>
+  )
+}
+
 function LaptopRow() {
-  const { data, loading } = useApi('/products/?group=Computing&page_size=10')
+  const { data, loading } = useApi('/products/?group=laptops&page_size=10')
   const [pos, setPos] = useState(0)
   return (
     <section className="container section">
-      <div className="section-head"><h2>The laptop collection</h2><Link to="/categories/laptops" className="btn dark">View all <ArrowUpRight size={16} /></Link></div>
+      <div className="section-head"><h2>The laptop collection</h2><Link to="/shop/laptops" className="btn dark">View all <ArrowUpRight size={16} /></Link></div>
       {loading ? <Skeletons /> : (
         <>
           <div className="scroller" onScroll={(e) => setPos(e.target.scrollLeft / (e.target.scrollWidth - e.target.clientWidth || 1))}>
@@ -273,7 +292,9 @@ export default function Home() {
       <Duo />
       <Finder />
       <Showcase />
+      <CarsRow />
       <HowItWorks />
+      <Recommendations kind="for_you" title={recentTitle()} limit={4} className="container section" />
       <Recent />
       <LaptopRow />
       <Journal />

@@ -3,6 +3,7 @@ export {
   ArrowUpRight, ArrowRight, Search, User, Menu, X as Close, ShoppingBag, Minus, Plus, Trash2,
   Laptop, Smartphone, Tablet, Monitor, Keyboard, Headphones, Speaker, Watch, PlugZap, Earth,
   PhoneCall, ClipboardList, Truck, ShieldCheck, BadgeCheck, MessageCircle, PackageCheck, Mail, MapPin, Phone, Sparkles, Cpu, Gamepad2, Palette, Briefcase, GraduationCap, CircleCheck, ArrowLeft,
+  Car, Heart, LogOut, CalendarDays, Computer,
 } from 'lucide-react'
 
 const SOCIAL = { x: siX, facebook: siFacebook, instagram: siInstagram, tiktok: siTiktok, youtube: siYoutube }

@@ -12,6 +12,7 @@ const Checkout = lazy(() => import('./pages/Checkout'))
 const Contact = lazy(() => import('./pages/Contact'))
 const Blogs = lazy(() => import('./pages/Blogs'))
 const Account = lazy(() => import('./pages/Account'))
+const Login = lazy(() => import('./pages/Login'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 function ScrollTop() {
@@ -32,6 +33,7 @@ export default function App() {
         <Suspense fallback={<div className="page-loading" aria-busy="true" />}>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/shop/:slug" element={<Collection mode="group" />} />
             <Route path="/categories" element={<Categories />} />
             <Route path="/categories/:slug" element={<Collection mode="category" />} />
             <Route path="/brands" element={<Brands />} />
@@ -44,6 +46,7 @@ export default function App() {
             <Route path="/blogs" element={<Blogs />} />
             <Route path="/blogs/:slug" element={<Blogs />} />
             <Route path="/account" element={<Account />} />
+            <Route path="/login" element={<Login />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

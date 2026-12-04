@@ -6,27 +6,27 @@ import { Media } from './Media'
 import { ArrowRight, ArrowUpRight, Close, Menu, Minus, Plus, Search, ShoppingBag, Social, Trash2, User } from './Icons'
 
 export const Logo = ({ light = false }) => (
-  <Link to="/" className={'logo' + (light ? ' light' : '')} aria-label="Erbuy home">
+  <Link to="/" className={'logo' + (light ? ' light' : '')} aria-label="Eritbuy home">
     <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
       <rect width="40" height="40" rx="11" fill={light ? '#ffffff' : '#000000'} />
       <path d="M12 12h16v4H17v4h9v4h-9v4h11v4H12z" fill={light ? '#000000' : '#ffffff'} />
     </svg>
-    <span>er<b>buy</b></span>
-    <small>laptops &amp; gadgets</small>
+    <span>erit<b>buy</b></span>
+    <small>tech &amp; cars</small>
   </Link>
 )
 
 export function Announcement() {
-  return <div className="announce">Order online — our team calls to confirm specs, price and delivery before you pay.</div>
+  return <div className="announce">Laptops, desktops, phones and accessories online · Cars by viewing appointment</div>
 }
 
 const NAV = [
-  ['/', 'Home'], ['/categories/laptops', 'Laptops'], ['/categories', 'Categories'],
-  ['/brands', 'Brands'], ['/contact', 'Contact'], ['/blogs', 'Blogs'],
+  ['/', 'Home'], ['/shop/laptops', 'Laptops'], ['/shop/desktops', 'Desktops'], ['/shop/phones', 'Phones'],
+  ['/shop/cars', 'Cars'], ['/shop/accessories', 'Accessories'], ['/brands', 'Brands'], ['/contact', 'Contact'],
 ]
 
 export function Header() {
-  const { count, setDrawer, setSearchOpen } = useStore()
+  const { count, setDrawer, setSearchOpen, user } = useStore()
   const [menu, setMenu] = useState(false)
   const { pathname } = useLocation()
   useEffect(() => { setMenu(false) }, [pathname])
@@ -45,8 +45,8 @@ export function Header() {
         </nav>
         <div className="header-actions">
           <button className="icon-btn" onClick={() => setSearchOpen(true)} aria-label="Search"><Search size={22} strokeWidth={1.7} /></button>
-          <Link className="icon-btn" to="/account" aria-label="Track your order"><User size={22} strokeWidth={1.7} /></Link>
-          <button className="cart-pill" onClick={() => setDrawer(true)} aria-label={`Order basket, ${count} items`}>{count}</button>
+          <Link className={'icon-btn' + (user ? ' signed-in' : '')} to={user ? '/account' : '/login'} aria-label={user ? 'My account' : 'Sign in'}><User size={22} strokeWidth={1.7} /></Link>
+          <button className="cart-pill" onClick={() => setDrawer(true)} aria-label={`Cart, ${count} items`}>{count}</button>
         </div>
       </div>
     </header>
@@ -82,7 +82,7 @@ export function SearchOverlay() {
       <div className="search-box" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Search">
         <form onSubmit={go} className="search-form">
           <Search size={20} />
-          <input ref={ref} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search laptops, phones, chargers…" />
+          <input ref={ref} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search laptops, phones, cars…" />
           <button type="button" className="icon-btn" onClick={() => setSearchOpen(false)} aria-label="Close"><Close size={20} /></button>
         </form>
         {res.length > 0 && (
@@ -102,7 +102,7 @@ export function SearchOverlay() {
         {q.length >= 2 && res.length === 0 && <p className="muted pad">No quick matches — press Enter to search everything.</p>}
         {q.length < 2 && (
           <div className="chips pad">
-            {['MacBook', 'EliteBook', 'iPhone', 'Galaxy', 'AirPods'].map((t) => <button key={t} className="chip" onClick={() => setQ(t)}>{t}</button>)}
+            {['MacBook', 'iMac', 'iPhone', 'Galaxy', 'RAV4'].map((t) => <button key={t} className="chip" onClick={() => setQ(t)}>{t}</button>)}
           </div>
         )}
       </div>
@@ -121,13 +121,13 @@ export function CartDrawer() {
   return (
     <div className={'drawer-wrap' + (drawer ? ' open' : '')} aria-hidden={!drawer}>
       <div className="drawer-bg" onClick={() => setDrawer(false)} />
-      <aside className="drawer" aria-label="Order basket">
-        <div className="drawer-head"><h3>Your order</h3><button className="icon-btn" onClick={() => setDrawer(false)} aria-label="Close"><Close size={22} /></button></div>
+      <aside className="drawer" aria-label="Cart">
+        <div className="drawer-head"><h3>Your cart</h3><button className="icon-btn" onClick={() => setDrawer(false)} aria-label="Close"><Close size={22} /></button></div>
         {cart.length === 0 ? (
           <div className="drawer-empty">
             <ShoppingBag size={40} strokeWidth={1.2} />
             <p>Nothing added yet.</p>
-            <Link className="btn dark" to="/categories/laptops" onClick={() => setDrawer(false)}>Browse laptops <ArrowUpRight size={16} /></Link>
+            <Link className="btn dark" to="/shop/laptops" onClick={() => setDrawer(false)}>Browse laptops <ArrowUpRight size={16} /></Link>
           </div>
         ) : (
           <>
@@ -149,9 +149,9 @@ export function CartDrawer() {
               ))}
             </ul>
             <div className="drawer-foot">
-              <div className="row"><span>Estimated total</span><b>{money(subtotal)}</b></div>
-              <p className="muted small">No payment now. We'll call to confirm specs, final price and delivery.</p>
-              <Link className="btn dark wide" to="/checkout" onClick={() => setDrawer(false)}>Send order request <ArrowUpRight size={16} /></Link>
+              <div className="row"><span>Subtotal</span><b>{money(subtotal)}</b></div>
+              <p className="muted small">No payment online — we call to confirm your order, payment and delivery.</p>
+              <Link className="btn dark wide" to="/checkout" onClick={() => setDrawer(false)}>Checkout <ArrowUpRight size={16} /></Link>
             </div>
           </>
         )}
@@ -176,7 +176,7 @@ export function Footer() {
     <footer className="footer container">
       <div className="footer-card">
         <Logo light />
-        <p className="footer-about">Laptops, phones and gadgets from brands you know. Order online and a real person from our team will call to confirm your specs, price and delivery.</p>
+        <p className="footer-about">Laptops, desktops, phones, cars and accessories from brands you know. Order online and our team calls to confirm — and view any car in person before you buy.</p>
         <div className="socials">
           {['x', 'facebook', 'instagram', 'tiktok', 'youtube'].map((s) => <a key={s} href="#" aria-label={s} onClick={(e) => e.preventDefault()}><Social name={s} /></a>)}
         </div>
@@ -184,7 +184,7 @@ export function Footer() {
           <div><span className="muted-l">Visit us</span><p>Address coming soon</p></div>
           <div><span className="muted-l">Talk to us</span><p>Phone: to be added</p><p>Email: to be added</p></div>
           <div><span className="muted-l">Quick links</span>
-            <Link to="/categories/laptops">Laptops</Link><Link to="/brands">Brands</Link><Link to="/contact">Contact</Link><Link to="/account">Track your order</Link>
+            <Link to="/shop/laptops">Laptops</Link><Link to="/shop/cars">Cars</Link><Link to="/blogs">Guides</Link><Link to="/contact">Contact</Link><Link to="/account">My account</Link>
           </div>
         </div>
         <form className="newsletter" onSubmit={submit}>
@@ -202,7 +202,7 @@ export function Footer() {
         </form>
       </div>
       <div className="legal">
-        <span>© {new Date().getFullYear()} Erbuy.</span>
+        <span>© {new Date().getFullYear()} Eritbuy.</span>
         <a href="#" onClick={(e) => e.preventDefault()}>Privacy policy</a>
         <a href="#" onClick={(e) => e.preventDefault()}>Returns policy</a>
         <a href="#" onClick={(e) => e.preventDefault()}>Terms of service</a>

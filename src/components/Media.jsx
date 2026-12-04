@@ -1,6 +1,6 @@
-import { Headphones, Keyboard, Laptop, Monitor, PlugZap, Smartphone, Speaker, Tablet, Watch } from 'lucide-react'
+import { Car, Computer, Headphones, Keyboard, Laptop, Monitor, PlugZap, Smartphone, Speaker, Tablet, Watch } from 'lucide-react'
 
-const ICONS = { laptop: Laptop, phone: Smartphone, tablet: Tablet, monitor: Monitor, keyboard: Keyboard, headphones: Headphones, earbuds: Headphones, speaker: Speaker, watch: Watch, charger: PlugZap }
+const ICONS = { laptop: Laptop, desktop: Computer, car: Car, phone: Smartphone, tablet: Tablet, monitor: Monitor, keyboard: Keyboard, headphones: Headphones, earbuds: Headphones, speaker: Speaker, watch: Watch, charger: PlugZap }
 
 // Real photo when uploaded; otherwise an honest "photo coming soon" tile — never a fake picture.
 export function Media({ src, kind, alt = '', className = '', label = true }) {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useParams, useSearchParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { api } from '../api'
 import { useApi, useTitle } from '../hooks'
 import ProductCard, { Skeletons } from '../components/ProductCard'
@@ -14,10 +14,12 @@ export default function Collection({ mode }) {
   const brand = sp.get('brand') || ''
   const { data: cats } = useApi('/categories/', { useCache: true })
   const { data: brands } = useApi('/brands/', { useCache: true })
+  const { data: groups } = useApi('/catalog/', { useCache: true })
 
   const base = new URLSearchParams()
   if (mode === 'category') base.set('category', slug)
   if (mode === 'brand') base.set('brand', slug)
+  if (mode === 'group') base.set('group', slug)
   if (q) base.set('q', q)
   if (sort) base.set('sort', sort)
   if (maxPrice) base.set('max_price', maxPrice)
@@ -47,16 +49,23 @@ export default function Collection({ mode }) {
 
   const cat = cats?.find((c) => c.slug === slug)
   const br = brands?.find((b) => b.slug === slug)
-  const title = { category: cat?.name || 'Category', brand: br?.name || 'Brand', all: q ? `Results for “${q}”` : 'All products' }[mode]
+  const grp = groups?.find((g) => g.slug === slug)
+  const isCars = mode === 'group' ? slug === 'cars' : cat?.sale_mode === 'enquire'
+  const prices = isCars ? [150000, 250000, 350000, 450000] : [1000, 3000, 5000, 9000, 15000, 25000]
+  const title = { group: grp?.name || '', category: cat?.name || 'Category', brand: br?.name || 'Brand', all: q ? `Results for “${q}”` : 'All products' }[mode]
   useTitle(title)
   const set = (k, v) => { const n = new URLSearchParams(sp); v ? n.set(k, v) : n.delete(k); setSp(n, { replace: true }) }
 
   return (
     <div className="container page">
-      <Crumbs trail={[mode === 'brand' ? ['Brands', '/brands'] : ['Categories', '/categories'], [title]]} />
+      <Crumbs trail={mode === 'group' ? [[title]] : [mode === 'brand' ? ['Brands', '/brands'] : ['Categories', '/categories'], [title]]} />
       <header className="page-head left">
         <h1>{title}</h1>
+        {isCars && <p className="muted">Foreign-used cars, viewed in person. Request a viewing on any car — you pay only when you're happy with it.</p>}
       </header>
+      {mode === 'group' && grp?.categories?.length > 1 && (
+        <div className="chips sub-cats">{grp.categories.map((c) => <Link key={c.id} className="chip" to={`/categories/${c.slug}`}>{c.name}</Link>)}</div>
+      )}
       <div className="toolbar">
         <span className="muted">{state === 'ok' ? `${count} product${count === 1 ? '' : 's'}` : ' '}</span>
         <div className="filters">
@@ -68,7 +77,7 @@ export default function Collection({ mode }) {
           )}
           <select value={maxPrice} onChange={(e) => set('max_price', e.target.value)} aria-label="Max price">
             <option value="">Any price</option>
-            {[1000, 3000, 5000, 9000, 15000, 25000].map((v) => <option key={v} value={v}>Under GH₵{v.toLocaleString()}</option>)}
+            {prices.map((v) => <option key={v} value={v}>Under GH₵{v.toLocaleString()}</option>)}
           </select>
           <select value={sort} onChange={(e) => set('sort', e.target.value)} aria-label="Sort">
             <option value="">Featured</option><option value="newest">Newest</option>
